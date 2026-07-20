@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+dist/
+dist-electron/
+dist-backend/
+release/
+docs/api/
+*.tsbuildinfo
+
+# Env / secrets
+.env
+.env.local
+*.pem
+
+# Logs & runtime data
+logs/*.log
+logs/*.db
+data/
+*.blend1
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Test
+coverage/

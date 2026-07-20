@@ -1,0 +1,84 @@
+{
+  "name": "blender-ai-assistant",
+  "version": "0.1.0",
+  "description": "Cursorから自然言語でBlenderを完全操作できるAIアシスタント",
+  "main": "dist-electron/main.js",
+  "author": "Blender AI Assistant",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && tsc -p tsconfig.electron.json",
+    "electron:dev": "vite",
+    "server": "tsx src/backend/cli.ts",
+    "typecheck": "tsc -p tsconfig.web.json --noEmit && tsc -p tsconfig.electron.json --noEmit && tsc -p tsconfig.backend.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint .",
+    "docs": "typedoc --out docs/api src/shared src/backend",
+    "format": "prettier --write \"**/*.{ts,tsx,json,css,md}\""
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "openai": "^4.82.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "uuid": "^11.0.5",
+    "ws": "^8.18.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.7",
+    "@types/react": "^19.0.8",
+    "@types/react-dom": "^19.0.3",
+    "@types/uuid": "^10.0.0",
+    "@types/ws": "^8.5.14",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^34.0.2",
+    "electron-builder": "^25.1.8",
+    "prettier": "^3.4.2",
+    "tailwindcss": "^4.0.0",
+    "typedoc": "^0.27.6",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.11",
+    "vite-plugin-electron": "^0.29.0",
+    "vite-plugin-electron-renderer": "^0.14.6",
+    "vitest": "^3.0.4",
+    "tsx": "^4.19.2"
+  },
+  "build": {
+    "appId": "com.blender.ai.assistant",
+    "productName": "Blender AI Assistant",
+    "directories": {
+      "output": "release",
+      "buildResources": "resources"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "src/backend/python/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "src/backend/python",
+        "to": "blender-addon",
+        "filter": ["**/*"]
+      },
+      {
+        "from": "assets",
+        "to": "assets",
+        "filter": ["**/*"]
+      }
+    ],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "signAndEditExecutable": false
+    }
+  }
+}
